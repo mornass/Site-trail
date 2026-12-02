@@ -125,6 +125,7 @@ h2 {
   border-bottom: 1px solid transparent;
 }
 .header-link:hover { border-bottom-color: currentColor; }
+.header-nav { display: flex; gap: 20px; }
 
 /* ---------- Accueil ---------- */
 .hero {
@@ -323,31 +324,177 @@ h2 {
 }
 .steps p { color: var(--grey-on-black); max-width: 32ch; }
 
-/* ---------- Galerie ---------- */
-.gallery-track {
-  display: flex;
-  gap: 12px;
-  padding: 0 var(--gutter);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding: 0 var(--gutter);
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
-.gallery-track::-webkit-scrollbar { display: none; }
-.gallery-track figure {
-  flex: 0 0 82%;
-  margin: 0;
-  aspect-ratio: 4 / 5;
-  border-radius: 4px;
+/* ---------- Ruban de photos en boucle ---------- */
+.photo-loop {
   overflow: hidden;
-  scroll-snap-align: start;
-  background: var(--grey-light);
+  padding: 0 0 56px;
+  background: var(--black);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
-.gallery-track img {
+.loop-track {
+  display: flex;
+  gap: 8px;
+  width: max-content;
+  animation: loop 70s linear infinite;
+}
+.photo-loop:hover .loop-track,
+.photo-loop:active .loop-track { animation-play-state: paused; }
+.loop-track img {
+  flex-shrink: 0;
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 4px;
+  filter: grayscale(.25);
+  transition: filter .5s var(--ease);
+}
+.loop-track img:hover { filter: none; }
+@keyframes loop { to { transform: translateX(-50%); } }
+
+/* ---------- Carrousel 3D « Le club en images » ---------- */
+.gallery { overflow: hidden; }
+.carousel { --card: min(68vw, 340px); }
+.carousel-stage {
+  position: relative;
+  height: calc(var(--card) + 48px);
+  perspective: 1200px;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: grab;
+}
+.carousel-stage.is-dragging { cursor: grabbing; }
+.c-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--card);
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--grey-light);
+  box-shadow: 0 24px 48px rgba(14, 14, 14, .18);
+  cursor: pointer;
+  transition: transform .7s var(--ease), opacity .7s var(--ease);
+  will-change: transform;
+}
+.carousel-stage.is-dragging .c-card { transition: none; }
+.c-card img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  filter: grayscale(.45) brightness(.9);
+  transition: filter .7s var(--ease);
+}
+.c-card.is-center { cursor: zoom-in; }
+.c-card.is-center img { filter: none; }
+.c-card:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+
+.carousel-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 16px;
+}
+.carousel-count {
+  min-width: 64px;
+  text-align: center;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: var(--grey-on-white);
+}
+.c-btn {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--rule-light);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--black);
+  cursor: pointer;
+  transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease);
+}
+.c-btn:hover { background: var(--black); color: var(--white); border-color: var(--black); }
+.carousel-hint {
+  margin-top: 12px;
+  text-align: center;
+  color: var(--grey-on-white);
+  font-size: 15px;
+}
+
+/* ---------- Visionneuse plein écran ---------- */
+.no-scroll { overflow: hidden; }
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  background: var(--black);
+  color: var(--white);
+  opacity: 0;
+  transition: opacity .25s var(--ease);
+}
+.lightbox.is-open { opacity: 1; }
+.lb-stage {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: calc(64px + env(safe-area-inset-top)) 16px 8px;
+  min-height: 0;
+}
+.lb-img {
+  width: min(92vw, 70vh, 620px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 4px;
+  opacity: 0;
+  transform: scale(.985);
+  transition: opacity .35s var(--ease), transform .35s var(--ease);
+}
+.lb-img.is-loaded { opacity: 1; transform: none; }
+.lb-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 12px 16px calc(20px + env(safe-area-inset-bottom));
+}
+.lb-count {
+  min-width: 64px;
+  text-align: center;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: var(--grey-on-black);
+}
+.lb-btn {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--rule-dark);
+  border-radius: 50%;
+  background: none;
+  color: var(--white);
+  cursor: pointer;
+  transition: background-color .3s var(--ease), border-color .3s var(--ease);
+}
+.lb-btn:hover { background: var(--white); color: var(--black); border-color: var(--white); }
+.lb-close {
+  position: absolute;
+  top: calc(12px + env(safe-area-inset-top));
+  right: 12px;
+  border-color: transparent;
 }
 
 /* ---------- Pied de page ---------- */
@@ -392,11 +539,8 @@ h2 {
 /* ---------- Écrans plus larges ---------- */
 @media (min-width: 700px) {
   :root { --gutter: 32px; --section-space: 120px; }
-  .gallery-track {
-    padding: 0 max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
-    scroll-padding: 0 max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
-  }
-  .gallery-track figure { flex-basis: 42%; }
+  .loop-track img { width: 200px; height: 200px; }
+  .photo-loop { padding-bottom: 80px; }
 }
 
 @media (min-width: 960px) {
@@ -418,7 +562,6 @@ h2 {
   .product-grid { grid-template-columns: repeat(3, 1fr); gap: 32px; }
   .steps { grid-template-columns: repeat(3, 1fr); gap: 32px; }
   .steps li:last-child { border-bottom: 0; }
-  .gallery-track figure { flex-basis: calc((min(100vw, var(--max)) - 2 * var(--gutter) - 24px) / 3); }
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -430,4 +573,5 @@ h2 {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .js .reveal { opacity: 1; transform: none; }
+  .photo-loop { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
 }

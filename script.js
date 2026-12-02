@@ -8,14 +8,27 @@
 const HELLOASSO_URL = "#";
 
 // ============================================================
-//  PHOTOS DU CLUB (dossier etc-images/club/)
-//  Un nom de fichier par ligne, entre guillemets, suivi d'une virgule.
-//  Exemple :  "sortie-foret.jpg",
-//  La première remplace le sweat en haut de la page ; toutes
-//  apparaissent dans « Le club en images ».
-//  Liste vide = sweat en haut de page, galerie cachée.
+//  ALBUM « LE CLUB EN IMAGES » (photos dans etc-images/club/)
+//  Une ligne par photo : le nom du fichier, puis une courte
+//  description (lue par les lecteurs d'écran).
+//  grand: true  = la photo prend une place double dans l'album.
+//  Pour retirer une photo, supprime sa ligne.
 // ============================================================
 const CLUB_PHOTOS = [
+  { src: "saison-2026-2027.jpg", alt: "Le groupe du club réuni sur un chemin de campagne, saison 2026-2027", grand: true },
+  { src: "groupe-eglise.jpg",    alt: "Des membres du club en veste rouge devant une église" },
+  { src: "arche-dordogne.jpg",   alt: "Des coureurs du club devant une arche de course Dordogne", grand: true },
+  { src: "medailles.jpg",        alt: "Trois coureuses avec leur médaille après une course" },
+  { src: "groupe-pluie.jpg",     alt: "Le groupe réuni sous la pluie avant une course" },
+  { src: "repas-club.jpg",       alt: "Un repas du club autour d'une grande table" },
+  { src: "dossards.jpg",         alt: "Deux coureuses souriantes avec leur dossard" },
+  { src: "groupe-chien.jpg",     alt: "Des coureurs avec un chien et une poussette au départ d'un trail" },
+  { src: "selfie-village.jpg",   alt: "Quatre membres du club en selfie dans une rue de village" },
+  { src: "podium.jpg",           alt: "Des coureuses médaillées sur un podium" },
+  { src: "selfie-depart.jpg",    alt: "Selfie du groupe dans la foule d'un départ de course" },
+  { src: "remise-prix.jpg",      alt: "Une remise de prix en plein air" },
+  { src: "soiree-club.jpg",      alt: "Une soirée du club réunissant de nombreux membres" },
+  { src: "salle-club.jpg",       alt: "Des membres du club réunis dans une salle" },
 ];
 
 
@@ -58,19 +71,6 @@ const CLUB_PHOTOS = [
   };
   logoProbe.src = CLUB_DIR + "logo.png";
 
-  // --- Haut de page : photo du club si disponible ---
-  if (CLUB_PHOTOS.length) {
-    const hero = document.querySelector(".hero");
-    const heroImg = document.querySelector(".hero-img");
-    const probe = new Image();
-    probe.onload = function () {
-      heroImg.src = probe.src;
-      heroImg.alt = "Le club Esprit Trail Chantérac";
-      hero.classList.add("has-photo");
-    };
-    probe.src = CLUB_DIR + CLUB_PHOTOS[0];
-  }
-
   // --- Sweat : face / dos ---
   document.querySelectorAll("[data-flip]").forEach(function (media) {
     const buttons = media.parentElement.querySelectorAll(".view-btn");
@@ -108,23 +108,248 @@ const CLUB_PHOTOS = [
     if (img.complete && img.naturalWidth === 0 && img.currentSrc) missing();
   });
 
-  // --- Galerie « Le club en images » ---
+  // --- Photos du club : ruban en boucle + carrousel 3D ---
   const gallery = document.querySelector(".gallery");
-  const track = document.querySelector(".gallery-track");
-  if (CLUB_PHOTOS.length) gallery.hidden = false;
-  CLUB_PHOTOS.forEach(function (name, i) {
-    const figure = document.createElement("figure");
+  const loop = document.querySelector(".photo-loop");
+  const loopTrack = loop.querySelector(".loop-track");
+  const stage = document.querySelector(".carousel-stage");
+  const counter = document.querySelector(".carousel-count");
+  let photos = CLUB_PHOTOS.slice();
+  let cards = [];
+  let pos = 0;          // position du carrousel (index, peut être décimal pendant le glissement)
+  let spacing = 200;    // distance entre deux photos, recalculée selon la largeur
+
+  function wrap(i) { const n = cards.length; return ((i % n) + n) % n; }
+
+  if (photos.length) {
+    gallery.hidden = false;
+    loop.hidden = false;
+  }
+
+  // Ruban : la liste deux fois de suite pour une boucle sans à-coup
+  photos.concat(photos).forEach(function (photo) {
     const img = document.createElement("img");
-    img.loading = "lazy";
+    img.src = CLUB_DIR + photo.src;
+    img.alt = "";
     img.decoding = "async";
-    img.alt = "Le club Esprit Trail Chantérac, photo " + (i + 1);
+    img.addEventListener("error", function () { img.remove(); });
+    loopTrack.appendChild(img);
+  });
+
+  // Carrousel
+  photos.forEach(function (photo) {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "c-card";
+    card.setAttribute("aria-label", photo.alt);
+    const img = document.createElement("img");
+    img.src = CLUB_DIR + photo.src;
+    img.alt = "";
+    img.decoding = "async";
+    img.draggable = false;
     img.addEventListener("error", function () {
-      figure.remove();
-      if (!track.children.length) gallery.hidden = true;
+      const i = cards.indexOf(card);
+      if (i < 0) return;
+      cards.splice(i, 1);
+      photos.splice(i, 1);
+      card.remove();
+      if (!cards.length) { gallery.hidden = true; loop.hidden = true; return; }
+      layout();
     });
-    img.src = CLUB_DIR + name;
-    figure.appendChild(img);
-    track.appendChild(figure);
+    card.appendChild(img);
+    stage.appendChild(card);
+    cards.push(card);
+  });
+
+  function layout() {
+    const n = cards.length;
+    if (!n) return;
+    cards.forEach(function (card, i) {
+      let d = i - pos;
+      d = ((d % n) + n) % n;
+      if (d > n / 2) d -= n;
+      const ad = Math.abs(d);
+      const side = Math.max(-1, Math.min(1, d));
+      card.style.transform =
+        "translate(-50%, -50%) translateX(" + (d * spacing).toFixed(1) + "px) " +
+        "translateZ(" + (-ad * 170).toFixed(1) + "px) " +
+        "rotateY(" + (-side * 24).toFixed(1) + "deg)";
+      card.style.opacity = ad > 3.5 ? "0" : String(Math.max(0, 1 - Math.max(0, ad - 1.5) * 0.35));
+      card.style.zIndex = String(100 - Math.round(ad * 10));
+      const center = ad < 0.5;
+      card.classList.toggle("is-center", center);
+      card.tabIndex = center ? 0 : -1;
+      card.style.pointerEvents = ad > 3.5 ? "none" : "";
+    });
+    counter.textContent = (wrap(Math.round(pos)) + 1) + " / " + n;
+  }
+
+  function measure() {
+    if (!cards.length) return;
+    spacing = cards[0].offsetWidth * 0.55;
+    layout();
+  }
+  function goTo(p) { pos = p; layout(); }
+  function step(delta) { goTo(Math.round(pos) + delta); }
+
+  document.querySelector(".c-prev").addEventListener("click", function () { step(-1); pauseAuto(); });
+  document.querySelector(".c-next").addEventListener("click", function () { step(1); pauseAuto(); });
+
+  // Clic : la photo du centre s'ouvre, une photo de côté vient au centre
+  let dragged = false;
+  cards.forEach(function (card) {
+    card.addEventListener("click", function () {
+      if (dragged) return;
+      const i = cards.indexOf(card);
+      let d = i - wrap(Math.round(pos));
+      const n = cards.length;
+      if (d > n / 2) d -= n;
+      if (d < -n / 2) d += n;
+      if (d === 0) openLightbox(i, card);
+      else goTo(Math.round(pos) + d);
+      pauseAuto();
+    });
+  });
+
+  // Glisser au doigt ou à la souris
+  let startX = 0, startPos = 0, pointerId = null;
+  stage.addEventListener("pointerdown", function (e) {
+    if (e.button !== 0) return;
+    pointerId = e.pointerId;
+    startX = e.clientX;
+    startPos = pos;
+    dragged = false;
+  });
+  stage.addEventListener("pointermove", function (e) {
+    if (e.pointerId !== pointerId) return;
+    const dx = e.clientX - startX;
+    if (!dragged && Math.abs(dx) > 6) {
+      dragged = true;
+      stage.classList.add("is-dragging");
+      stage.setPointerCapture(pointerId);
+      pauseAuto();
+    }
+    if (dragged) { pos = startPos - dx / spacing; layout(); }
+  });
+  function endDrag(e) {
+    if (e.pointerId !== pointerId) return;
+    pointerId = null;
+    if (dragged) {
+      stage.classList.remove("is-dragging");
+      goTo(Math.round(pos));
+      setTimeout(function () { dragged = false; }, 0);
+    }
+  }
+  stage.addEventListener("pointerup", endDrag);
+  stage.addEventListener("pointercancel", endDrag);
+
+  // Flèches du clavier quand le carrousel a le focus
+  stage.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); stage.querySelector(".is-center").focus(); }
+    if (e.key === "ArrowRight") { e.preventDefault(); step(1); stage.querySelector(".is-center").focus(); }
+  });
+
+  // Défilement automatique, en pause dès qu'on interagit
+  let autoTimer = null, resumeTimer = null, inView = false;
+  function startAuto() {
+    if (reduceMotion || autoTimer || !inView || cards.length < 2) return;
+    autoTimer = setInterval(function () {
+      if (document.hidden || !lb.hidden) return;
+      step(1);
+    }, 4000);
+  }
+  function stopAuto() { clearInterval(autoTimer); autoTimer = null; }
+  function pauseAuto() {
+    stopAuto();
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(startAuto, 8000);
+  }
+  const carousel = document.querySelector(".carousel");
+  carousel.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") stopAuto(); });
+  carousel.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") startAuto(); });
+  carousel.addEventListener("focusin", stopAuto);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      inView = entries[0].isIntersecting;
+      if (inView) startAuto(); else stopAuto();
+    }, { threshold: 0.4 }).observe(carousel);
+  }
+
+  window.addEventListener("resize", measure);
+  measure();
+
+  // --- Visionneuse plein écran ---
+  const lb = document.querySelector(".lightbox");
+  const lbImg = lb.querySelector(".lb-img");
+  const lbCount = lb.querySelector(".lb-count");
+  const lbClose = lb.querySelector(".lb-close");
+  const lbPrev = lb.querySelector(".lb-prev");
+  const lbNext = lb.querySelector(".lb-next");
+  let current = 0;
+  let opener = null;
+
+  function render() {
+    const p = photos[current];
+    lbImg.classList.remove("is-loaded");
+    lbImg.onload = function () { lbImg.classList.add("is-loaded"); };
+    lbImg.src = CLUB_DIR + p.src;
+    lbImg.alt = p.alt;
+    lbCount.textContent = (current + 1) + " / " + photos.length;
+  }
+  function openLightbox(i, from) {
+    if (i < 0) return;
+    current = i;
+    opener = from;
+    render();
+    lb.hidden = false;
+    document.documentElement.classList.add("no-scroll");
+    requestAnimationFrame(function () { lb.classList.add("is-open"); });
+    lbClose.focus();
+  }
+  function closeLightbox() {
+    goTo(Math.round(pos) + (function () {
+      let d = current - wrap(Math.round(pos)); const n = cards.length;
+      if (d > n / 2) d -= n; if (d < -n / 2) d += n; return d;
+    })());
+    opener = cards[current] || opener;
+    lb.classList.remove("is-open");
+    document.documentElement.classList.remove("no-scroll");
+    setTimeout(function () { lb.hidden = true; }, reduceMotion ? 0 : 250);
+    if (opener) opener.focus();
+  }
+  function lbStep(delta) {
+    current = (current + delta + photos.length) % photos.length;
+    render();
+  }
+
+  lbClose.addEventListener("click", closeLightbox);
+  lbPrev.addEventListener("click", function () { lbStep(-1); });
+  lbNext.addEventListener("click", function () { lbStep(1); });
+  lb.addEventListener("click", function (e) {
+    if (e.target === lb || e.target.classList.contains("lb-stage")) closeLightbox();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (lb.hidden) return;
+    if (e.key === "Escape") closeLightbox();
+    else if (e.key === "ArrowLeft") lbStep(-1);
+    else if (e.key === "ArrowRight") lbStep(1);
+    else if (e.key === "Tab") {
+      // garde le focus dans la visionneuse
+      const items = [lbClose, lbPrev, lbNext];
+      const at = items.indexOf(document.activeElement);
+      e.preventDefault();
+      items[(at + (e.shiftKey ? items.length - 1 : 1)) % items.length].focus();
+    }
+  });
+
+  // Glisser du doigt pour changer de photo
+  let touchX = null;
+  lb.addEventListener("touchstart", function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", function (e) {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 40) lbStep(dx < 0 ? 1 : -1);
+    touchX = null;
   });
 
   // --- Apparition douce au défilement ---

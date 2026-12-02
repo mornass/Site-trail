@@ -35,7 +35,10 @@
         <img class="logo" alt="" width="32" height="32" hidden>
         <span>Esprit Trail Chantérac</span>
       </a>
-      <a class="header-link" href="#tenues">Les tenues</a>
+      <nav class="header-nav" aria-label="Sections">
+        <a class="header-link" href="#tenues">Les tenues</a>
+        <a class="header-link" href="#album">Le club</a>
+      </nav>
     </div>
   </header>
 
@@ -51,6 +54,11 @@
         <a class="btn btn-red" href="#tenues">Voir les tenues</a>
       </div>
     </section>
+
+    <!-- Ruban de photos du club qui défile en boucle (rempli par script.js) -->
+    <div class="photo-loop" aria-hidden="true" hidden>
+      <div class="loop-track"></div>
+    </div>
 
     <section id="tenues" class="section light" aria-labelledby="products-title">
       <div class="wrap">
@@ -139,14 +147,27 @@
       </div>
     </section>
 
-    <!-- Galerie : remplie par script.js à partir de CLUB_PHOTOS, cachée si vide -->
-    <section class="section light gallery" aria-labelledby="gallery-title" hidden>
+    <!-- Album : rempli par script.js à partir de CLUB_PHOTOS, caché si vide -->
+    <section id="album" class="section light gallery" aria-labelledby="gallery-title" hidden>
       <div class="wrap">
         <header class="section-head reveal">
           <h2 id="gallery-title">Le club en images</h2>
+          <p class="section-lead">Sorties, courses et moments partagés.</p>
         </header>
+        <div class="carousel" role="region" aria-roledescription="carrousel" aria-label="Photos du club">
+          <div class="carousel-stage"></div>
+          <div class="carousel-bar">
+            <button type="button" class="c-btn c-prev" aria-label="Photo précédente">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            </button>
+            <p class="carousel-count" aria-live="polite"></p>
+            <button type="button" class="c-btn c-next" aria-label="Photo suivante">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            </button>
+          </div>
+          <p class="carousel-hint">Fais glisser pour parcourir, touche la photo du centre pour l'agrandir.</p>
+        </div>
       </div>
-      <div class="gallery-track"></div>
     </section>
   </main>
 
@@ -156,6 +177,24 @@
       <p class="footer-meta">Club de trail · Chantérac, Dordogne</p>
     </div>
   </footer>
+
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Photos du club" hidden>
+    <div class="lb-stage">
+      <img class="lb-img" alt="">
+    </div>
+    <div class="lb-bar">
+      <button type="button" class="lb-btn lb-prev" aria-label="Photo précédente">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+      <p class="lb-count" aria-live="polite"></p>
+      <button type="button" class="lb-btn lb-next" aria-label="Photo suivante">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+    </div>
+    <button type="button" class="lb-btn lb-close" aria-label="Fermer">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    </button>
+  </div>
 
   <div class="toast" role="status" aria-live="polite" hidden></div>
 
