@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Les tenues du club – Esprit Trail Chantérac</title>
-  <meta name="description" content="Sweat, doudoune et doudoune sans manches d'Esprit Trail Chantérac. Le club paie la moitié : commande et paiement par carte sur HelloAsso.">
+  <title>Esprit Trail Chantérac – Club de trail en Dordogne</title>
+  <meta name="description" content="Esprit Trail Chantérac, club de trail en Dordogne : photos du club et tenues aux couleurs du club, dont le club paie la moitié.">
   <meta name="theme-color" content="#0E0E0E">
   <script>document.documentElement.classList.add("js");</script>
 
@@ -12,8 +12,8 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Esprit Trail Chantérac">
-  <meta property="og:title" content="Les tenues du club – Esprit Trail Chantérac">
-  <meta property="og:description" content="Le club paie la moitié de ta tenue. Choisis ton sweat ou ta doudoune et commande en ligne.">
+  <meta property="og:title" content="Esprit Trail Chantérac – Club de trail en Dordogne">
+  <meta property="og:description" content="Le club en images et les tenues du club : le club paie la moitié de ta tenue.">
   <meta property="og:url" content="https://mornass.github.io/Site-trail/">
   <meta property="og:image" content="https://mornass.github.io/Site-trail/etc-images/partage-whatsapp.jpg">
   <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -36,31 +36,84 @@
         <span>Esprit Trail Chantérac</span>
       </a>
       <nav class="header-nav" aria-label="Sections">
-        <a class="header-link" href="#tenues">Les tenues</a>
         <a class="header-link" href="#album">Le club</a>
+        <a class="header-link" href="#tenues">Les tenues</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
-    <!-- Accueil : photo du club si listée dans script.js, sinon le sweat -->
-    <section class="hero">
-      <div class="hero-media">
-        <img class="hero-img" src="etc-images/produits/sweat-face.jpg" alt="Le sweat à capuche du club" fetchpriority="high">
-      </div>
-      <div class="hero-content">
-        <h1>Les tenues<br>du club</h1>
-        <p class="hero-text">Le club prend en charge la moitié du prix de ta tenue, flocage compris.</p>
-        <a class="btn btn-red" href="#tenues">Voir les tenues</a>
+    <!-- Accueil : le club -->
+    <section class="hero-club">
+      <div class="wall" aria-hidden="true"></div>
+      <div class="hero-club-shade" aria-hidden="true"></div>
+      <div class="wrap hero-club-content">
+        <p class="kicker">Club de trail · Chantérac, Dordogne</p>
+        <h1 class="club-title" aria-label="Esprit Trail Chantérac">
+          <span class="ht-line" aria-hidden="true"><span>Esprit Trail</span></span>
+          <span class="ht-line ht-red" aria-hidden="true"><span>Chantérac</span></span>
+        </h1>
+        <p class="hero-club-text">Courir ensemble sur les sentiers de Dordogne.</p>
+        <div class="hero-actions">
+          <a class="btn btn-red" href="#album">Découvrir le club</a>
+          <a class="btn btn-ghost" href="#tenues">Les tenues du club</a>
+        </div>
       </div>
     </section>
 
-    <!-- Ruban de photos du club qui défile en boucle (rempli par script.js) -->
-    <div class="photo-loop" aria-hidden="true" hidden>
-      <div class="loop-track"></div>
-    </div>
+    <!-- Album : rempli par script.js à partir de CLUB_PHOTOS, caché si vide -->
+    <section id="album" class="section light gallery" aria-labelledby="gallery-title" hidden>
+      <div class="wrap">
+        <header class="section-head reveal">
+          <h2 id="gallery-title">Le club en images</h2>
+          <p class="section-lead">Sorties, courses et moments partagés.</p>
+        </header>
+        <div class="cs" aria-hidden="true">
+          <div class="cs-frame">
+            <img src="etc-images/club/saison-2026-2027.jpg" alt="" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <div class="carousel" role="region" aria-roledescription="carrousel" aria-label="Photos du club">
+          <div class="carousel-stage"></div>
+          <div class="carousel-bar">
+            <button type="button" class="c-btn c-prev" aria-label="Photo précédente">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            </button>
+            <p class="carousel-count" aria-live="polite"></p>
+            <button type="button" class="c-btn c-next" aria-label="Photo suivante">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            </button>
+          </div>
+          <p class="carousel-hint">Fais glisser pour parcourir, touche la photo du centre pour l'agrandir.</p>
+        </div>
+      </div>
+    </section>
 
-    <section id="tenues" class="section light" aria-labelledby="products-title">
+    <!-- Les tenues du club : intro -->
+    <section id="tenues" class="hero tenues-hero" aria-label="Les tenues du club">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-stage">
+        <h2 class="hero-title" aria-label="Les tenues du club">
+          <span class="ht-line" aria-hidden="true"><span>Les tenues</span></span>
+          <span class="ht-line ht-red" aria-hidden="true"><span>du club</span></span>
+        </h2>
+        <div class="hero-product">
+          <div class="hero-float">
+            <img class="hero-sweat" src="etc-images/produits/sweat-detoure.webp" alt="Le sweat à capuche rouge du club" width="831" height="856" fetchpriority="high">
+          </div>
+        </div>
+      </div>
+      <div class="wrap hero-bottom">
+        <div class="hero-copy">
+          <p class="hero-text">Le club paie <strong>la moitié</strong> de ta tenue. Sweat, doudoune ou doudoune sans manches, avec ton flocage.</p>
+          <div class="hero-actions">
+            <a class="btn btn-red" href="#produits">Voir les tenues</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="produits" class="section light" aria-labelledby="products-title">
       <div class="wrap">
         <header class="section-head reveal">
           <h2 id="products-title">Les tenues</h2>
@@ -146,40 +199,12 @@
         </ol>
       </div>
     </section>
-
-    <!-- Album : rempli par script.js à partir de CLUB_PHOTOS, caché si vide -->
-    <section id="album" class="section light gallery" aria-labelledby="gallery-title" hidden>
-      <div class="wrap">
-        <header class="section-head reveal">
-          <h2 id="gallery-title">Le club en images</h2>
-          <p class="section-lead">Sorties, courses et moments partagés.</p>
-        </header>
-        <div class="cs" aria-hidden="true">
-          <div class="cs-frame">
-            <img src="etc-images/club/saison-2026-2027.jpg" alt="" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <div class="carousel" role="region" aria-roledescription="carrousel" aria-label="Photos du club">
-          <div class="carousel-stage"></div>
-          <div class="carousel-bar">
-            <button type="button" class="c-btn c-prev" aria-label="Photo précédente">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-            </button>
-            <p class="carousel-count" aria-live="polite"></p>
-            <button type="button" class="c-btn c-next" aria-label="Photo suivante">
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-            </button>
-          </div>
-          <p class="carousel-hint">Fais glisser pour parcourir, touche la photo du centre pour l'agrandir.</p>
-        </div>
-      </div>
-    </section>
   </main>
 
   <section class="cta" aria-labelledby="cta-title">
     <div class="wrap cta-inner">
       <h2 id="cta-title" class="cta-title reveal">Porte les couleurs<br>du club.</h2>
-      <a class="btn btn-black reveal" href="#tenues">Choisir ma tenue</a>
+      <a class="btn btn-black reveal" href="#produits">Choisir ma tenue</a>
     </div>
   </section>
 
@@ -191,8 +216,8 @@
       </div>
       <nav class="footer-nav" aria-label="Pied de page">
         <a href="#top">Accueil</a>
-        <a href="#tenues">Les tenues</a>
         <a href="#album">Le club en images</a>
+        <a href="#tenues">Les tenues</a>
       </nav>
     </div>
   </footer>
@@ -217,6 +242,6 @@
 
   <div class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=5" defer></script>
+  <script src="script.js?v=6" defer></script>
 </body>
 </html>

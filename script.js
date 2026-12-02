@@ -108,10 +108,9 @@ const CLUB_PHOTOS = [
     if (img.complete && img.naturalWidth === 0 && img.currentSrc) missing();
   });
 
-  // --- Photos du club : ruban en boucle + carrousel 3D ---
+  // --- Photos du club : mur du haut de page + carrousel 3D ---
   const gallery = document.querySelector(".gallery");
-  const loop = document.querySelector(".photo-loop");
-  const loopTrack = loop.querySelector(".loop-track");
+  const wall = document.querySelector(".wall");
   const stage = document.querySelector(".carousel-stage");
   const counter = document.querySelector(".carousel-count");
   let photos = CLUB_PHOTOS.slice();
@@ -121,20 +120,31 @@ const CLUB_PHOTOS = [
 
   function wrap(i) { const n = cards.length; return ((i % n) + n) % n; }
 
-  if (photos.length) {
-    gallery.hidden = false;
-    loop.hidden = false;
-  }
+  if (photos.length) gallery.hidden = false;
 
-  // Ruban : la liste deux fois de suite pour une boucle sans à-coup
-  photos.concat(photos).forEach(function (photo) {
-    const img = document.createElement("img");
-    img.src = CLUB_DIR + photo.src;
-    img.alt = "";
-    img.decoding = "async";
-    img.addEventListener("error", function () { img.remove(); });
-    loopTrack.appendChild(img);
-  });
+  // Mur de photos : 6 colonnes qui défilent lentement, en sens alternés.
+  // Chaque colonne reçoit les photos dans un ordre décalé, répété deux fois
+  // pour une boucle sans à-coup.
+  if (wall && photos.length) {
+    for (let c = 0; c < 6; c++) {
+      const col = document.createElement("div");
+      col.className = "wall-col";
+      const track = document.createElement("div");
+      track.className = "wall-track";
+      track.style.setProperty("--dur", (70 + c * 9) + "s");
+      const order = photos.slice(c * 2 % photos.length).concat(photos.slice(0, c * 2 % photos.length)).slice(0, 7);
+      order.concat(order).forEach(function (photo) {
+        const img = document.createElement("img");
+        img.src = CLUB_DIR + photo.src;
+        img.alt = "";
+        img.decoding = "async";
+        img.addEventListener("error", function () { img.remove(); });
+        track.appendChild(img);
+      });
+      col.appendChild(track);
+      wall.appendChild(col);
+    }
+  }
 
   // Carrousel
   photos.forEach(function (photo) {
@@ -153,7 +163,7 @@ const CLUB_PHOTOS = [
       cards.splice(i, 1);
       photos.splice(i, 1);
       card.remove();
-      if (!cards.length) { gallery.hidden = true; loop.hidden = true; return; }
+      if (!cards.length) { gallery.hidden = true; return; }
       layout();
     });
     card.appendChild(img);
@@ -354,7 +364,6 @@ const CLUB_PHOTOS = [
 
   // --- Effets liés au défilement : photo 3D, parallaxe, phrase mot par mot ---
   const csFrame = document.querySelector(".cs-frame");
-  const heroImg = document.querySelector(".hero-img");
   const productImgs = document.querySelectorAll(".product-img.studio");
   const words = document.querySelector("[data-words]");
   let wordEls = [];
@@ -387,11 +396,6 @@ const CLUB_PHOTOS = [
       csFrame.style.setProperty("--cs-scale", (0.86 + p * 0.14).toFixed(3));
     }
 
-    // Parallaxe légère du sweat en haut de page
-    if (heroImg && window.scrollY < vh * 1.2) {
-      heroImg.style.transform = "translateY(" + (window.scrollY * 0.12).toFixed(1) + "px)";
-    }
-
     // Parallaxe des photos de tenues dans leur cadre
     productImgs.forEach(function (img) {
       const r = img.parentElement.getBoundingClientRect();
@@ -418,6 +422,23 @@ const CLUB_PHOTOS = [
     onScrollEffects();
   } else {
     wordEls.forEach(function (w) { w.classList.add("on"); });
+  }
+
+  // --- Sweat du haut de page qui suit légèrement la souris ---
+  const hero = document.querySelector(".hero");
+  const sweat = document.querySelector(".hero-sweat");
+  if (!reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    hero.addEventListener("pointermove", function (e) {
+      const r = hero.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      sweat.style.setProperty("--px", (x * 24).toFixed(1) + "px");
+      sweat.style.setProperty("--py", (y * 16).toFixed(1) + "px");
+    });
+    hero.addEventListener("pointerleave", function () {
+      sweat.style.setProperty("--px", "0px");
+      sweat.style.setProperty("--py", "0px");
+    });
   }
 
   // --- Halo qui suit la souris sur les étapes ---
