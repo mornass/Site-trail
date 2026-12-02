@@ -352,6 +352,86 @@ const CLUB_PHOTOS = [
     touchX = null;
   });
 
+  // --- Effets liés au défilement : photo 3D, parallaxe, phrase mot par mot ---
+  const csFrame = document.querySelector(".cs-frame");
+  const heroImg = document.querySelector(".hero-img");
+  const productImgs = document.querySelectorAll(".product-img.studio");
+  const words = document.querySelector("[data-words]");
+  let wordEls = [];
+  if (words) {
+    const text = words.textContent.trim().split(/\s+/);
+    words.setAttribute("aria-label", words.textContent.trim());
+    words.textContent = "";
+    text.forEach(function (w, i) {
+      const span = document.createElement("span");
+      span.className = "w";
+      span.setAttribute("aria-hidden", "true");
+      span.textContent = w;
+      words.appendChild(span);
+      if (i < text.length - 1) words.appendChild(document.createTextNode(" "));
+      wordEls.push(span);
+    });
+  }
+
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  function onScrollEffects() {
+    scrollTicking = false;
+    const vh = window.innerHeight;
+
+    // Photo 3D : inclinée en arrivant, droite au milieu de l'écran
+    if (csFrame) {
+      const r = csFrame.getBoundingClientRect();
+      const p = clamp((vh - r.top) / (vh * 0.75), 0, 1);
+      csFrame.style.setProperty("--cs-rot", ((1 - p) * 28).toFixed(2) + "deg");
+      csFrame.style.setProperty("--cs-scale", (0.86 + p * 0.14).toFixed(3));
+    }
+
+    // Parallaxe légère du sweat en haut de page
+    if (heroImg && window.scrollY < vh * 1.2) {
+      heroImg.style.transform = "translateY(" + (window.scrollY * 0.12).toFixed(1) + "px)";
+    }
+
+    // Parallaxe des photos de tenues dans leur cadre
+    productImgs.forEach(function (img) {
+      const r = img.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      const off = (r.top + r.height / 2 - vh / 2) / vh;
+      img.style.transform = "translateY(" + (off * -18).toFixed(1) + "px)";
+    });
+
+    // Phrase qui s'allume mot par mot
+    if (wordEls.length) {
+      const r = words.getBoundingClientRect();
+      const p = clamp((vh * 0.85 - r.top) / (vh * 0.45), 0, 1);
+      const lit = Math.round(p * wordEls.length);
+      wordEls.forEach(function (w, i) { w.classList.toggle("on", i < lit); });
+    }
+  }
+
+  let scrollTicking = false;
+  if (!reduceMotion) {
+    window.addEventListener("scroll", function () {
+      if (!scrollTicking) { scrollTicking = true; requestAnimationFrame(onScrollEffects); }
+    }, { passive: true });
+    window.addEventListener("resize", onScrollEffects);
+    onScrollEffects();
+  } else {
+    wordEls.forEach(function (w) { w.classList.add("on"); });
+  }
+
+  // --- Halo qui suit la souris sur les étapes ---
+  document.querySelectorAll("[data-spotlight] li").forEach(function (li) {
+    li.addEventListener("pointermove", function (e) {
+      const r = li.getBoundingClientRect();
+      li.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      li.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+    li.addEventListener("pointerleave", function () {
+      li.style.setProperty("--mx", "-999px");
+    });
+  });
+
   // --- Apparition douce au défilement ---
   const revealEls = document.querySelectorAll(".reveal");
   if (reduceMotion || !("IntersectionObserver" in window)) {

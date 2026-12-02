@@ -497,6 +497,69 @@ h2 {
   border-color: transparent;
 }
 
+/* ---------- Photo 3D au défilement ---------- */
+.cs {
+  perspective: 1000px;
+  margin: 0 auto 64px;
+  max-width: 560px;
+}
+.cs-frame {
+  padding: 8px;
+  background: var(--black);
+  border-radius: 14px;
+  box-shadow: 0 30px 60px rgba(14, 14, 14, .25);
+  transform-origin: 50% 0%;
+  transform: rotateX(var(--cs-rot, 0deg)) scale(var(--cs-scale, 1));
+  will-change: transform;
+}
+.cs-frame img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* ---------- Phrase qui s'allume mot par mot ---------- */
+.js [data-words] .w {
+  opacity: .25;
+  transition: opacity .3s linear;
+}
+.js [data-words] .w.on { opacity: 1; }
+
+/* ---------- Halo qui suit la souris sur les étapes ---------- */
+@media (hover: hover) and (pointer: fine) {
+  [data-spotlight] li {
+    position: relative;
+    padding-left: 20px;
+    padding-right: 20px;
+    background: radial-gradient(320px circle at var(--mx, -999px) var(--my, -999px), rgba(215, 38, 43, .16), transparent 70%);
+  }
+}
+
+/* ---------- Dernier appel ---------- */
+.cta {
+  padding: var(--section-space) 0;
+  background: var(--red);
+  color: var(--white);
+}
+.cta-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+.cta-title {
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: clamp(48px, 12vw, 96px);
+  line-height: .92;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  color: var(--white);
+}
+.btn-black { background: var(--black); color: var(--white); }
+.btn-black:hover { background: #2A2A2A; }
+
 /* ---------- Pied de page ---------- */
 .site-footer {
   background: var(--black);
@@ -506,7 +569,23 @@ h2 {
   padding-top: 40px;
   padding-bottom: calc(40px + env(safe-area-inset-bottom));
 }
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px;
+}
 .footer-title { font-weight: 600; }
+.footer-nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.footer-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--grey-on-black);
+  font-size: 15px;
+  text-decoration: none;
+}
+.footer-nav a:hover { color: var(--white); }
 .footer-meta { color: var(--grey-on-black); font-size: 15px; }
 
 /* ---------- Message « Boutique bientôt ouverte » ---------- */
@@ -574,4 +653,6 @@ h2 {
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .js .reveal { opacity: 1; transform: none; }
   .photo-loop { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .cs-frame { transform: none; }
+  .js [data-words] .w { opacity: 1; }
 }

@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -117,7 +117,7 @@
 
     <section class="statement">
       <div class="wrap">
-        <p class="statement-text reveal">Le club paie la moitié de ta tenue.</p>
+        <p class="statement-text" data-words>Le club paie la moitié de ta tenue.</p>
         <p class="statement-sub reveal">Tu ne paies que ta part, par carte, sur HelloAsso.</p>
       </div>
     </section>
@@ -127,7 +127,7 @@
         <header class="section-head reveal">
           <h2 id="steps-title">Comment ça marche</h2>
         </header>
-        <ol class="steps">
+        <ol class="steps" data-spotlight>
           <li class="reveal">
             <span class="step-num">01</span>
             <h3>Choisis ta tenue</h3>
@@ -154,6 +154,11 @@
           <h2 id="gallery-title">Le club en images</h2>
           <p class="section-lead">Sorties, courses et moments partagés.</p>
         </header>
+        <div class="cs" aria-hidden="true">
+          <div class="cs-frame">
+            <img src="etc-images/club/saison-2026-2027.jpg" alt="" loading="lazy" decoding="async">
+          </div>
+        </div>
         <div class="carousel" role="region" aria-roledescription="carrousel" aria-label="Photos du club">
           <div class="carousel-stage"></div>
           <div class="carousel-bar">
@@ -171,10 +176,24 @@
     </section>
   </main>
 
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="wrap cta-inner">
+      <h2 id="cta-title" class="cta-title reveal">Porte les couleurs<br>du club.</h2>
+      <a class="btn btn-black reveal" href="#tenues">Choisir ma tenue</a>
+    </div>
+  </section>
+
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p class="footer-title">Esprit Trail Chantérac</p>
-      <p class="footer-meta">Club de trail · Chantérac, Dordogne</p>
+      <div>
+        <p class="footer-title">Esprit Trail Chantérac</p>
+        <p class="footer-meta">Club de trail · Chantérac, Dordogne</p>
+      </div>
+      <nav class="footer-nav" aria-label="Pied de page">
+        <a href="#top">Accueil</a>
+        <a href="#tenues">Les tenues</a>
+        <a href="#album">Le club en images</a>
+      </nav>
     </div>
   </footer>
 
@@ -198,6 +217,6 @@
 
   <div class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js" defer></script>
+  <script src="script.js?v=5" defer></script>
 </body>
 </html>
