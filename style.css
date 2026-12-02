@@ -1,0 +1,420 @@
+/* Esprit Trail Chantérac – boutique du club */
+
+:root {
+  --red: #D7262B;
+  --red-dark: #A91B1F;
+  --black: #111111;
+  --white: #FFFFFF;
+  --yellow: #FFC400;
+  --grey-bg: #F3F3F3;
+  --grey-text: #555555;
+  --radius: 12px;
+  --font-title: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --font-text: "Barlow", Arial, Helvetica, sans-serif;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font-text);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+img { max-width: 100%; display: block; }
+[hidden] { display: none !important; }
+
+h1, h2, h3 {
+  font-family: var(--font-title);
+  line-height: 1.05;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 28px;
+  border-radius: 999px;
+  border: 0;
+  font-family: var(--font-title);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .1s ease, background-color .15s ease;
+}
+.btn:active { transform: scale(.98); }
+.btn:focus-visible,
+.flip-btn:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+.btn-light { background: var(--white); color: var(--red); }
+.btn-light:hover { background: var(--yellow); color: var(--black); }
+
+.btn-order {
+  width: 100%;
+  background: var(--red);
+  color: var(--white);
+}
+.btn-order:hover { background: var(--red-dark); }
+
+/* ---------- En-tête ---------- */
+.site-header {
+  background: var(--white);
+  border-bottom: 4px solid var(--red);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.logo {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.club-name { display: flex; flex-direction: column; }
+.club-title {
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 26px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.club-sub {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--black);
+}
+
+/* ---------- Bandeau d'accueil ---------- */
+.hero {
+  position: relative;
+  background: var(--red);
+  color: var(--white);
+  overflow: hidden;
+}
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  padding-top: 40px;
+  padding-bottom: 120px;
+}
+.hero-kicker {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 4px 12px;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.hero h1 {
+  font-size: clamp(52px, 14vw, 104px);
+  font-weight: 800;
+}
+.hero-text {
+  max-width: 34ch;
+  margin: 14px 0 24px;
+  font-size: 20px;
+  font-weight: 500;
+}
+.hero-text strong {
+  background: var(--yellow);
+  color: var(--black);
+  padding: 0 4px;
+  font-weight: 700;
+}
+
+.hills {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 110px;
+}
+.hill-back { fill: rgba(0, 0, 0, .18); }
+.hill-mid { fill: var(--red-dark); }
+.hill-trail {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 3;
+  stroke-dasharray: 10 10;
+  vector-effect: non-scaling-stroke;
+  opacity: .8;
+}
+.hill-front { fill: var(--black); }
+
+/* ---------- Rubalise ---------- */
+.rubalise {
+  height: 16px;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--red) 0 18px,
+    var(--white) 18px 36px
+  );
+  border-top: 2px solid var(--black);
+  border-bottom: 2px solid var(--black);
+}
+
+/* ---------- Comment ça marche ---------- */
+.steps { padding: 44px 0 20px; }
+.steps h2,
+.products h2 {
+  font-size: 40px;
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+.steps h2::after,
+.products h2::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 6px;
+  margin-top: 8px;
+  background: var(--red);
+}
+.steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+.steps-list li {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 18px;
+  background: var(--grey-bg);
+  border-left: 6px solid var(--red);
+  border-radius: var(--radius);
+}
+.step-num {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-title);
+  font-size: 28px;
+  font-weight: 800;
+}
+.steps-list h3 { font-size: 24px; font-weight: 700; margin-bottom: 4px; }
+.steps-list p { margin: 0; color: var(--grey-text); }
+
+/* ---------- Produits ---------- */
+.products { padding: 32px 0 48px; }
+.product-grid {
+  display: grid;
+  gap: 24px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 2px solid var(--black);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.card-media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: var(--grey-bg);
+}
+.product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.img-missing {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--grey-text);
+  font-family: var(--font-title);
+  font-size: 22px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 12px;
+  background: var(--red);
+  color: var(--white);
+  border: 2px solid var(--white);
+  border-radius: 999px;
+  font-family: var(--font-title);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  transform: rotate(-4deg);
+}
+.flip-btn {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  min-height: 44px;
+  padding: 0 18px;
+  background: var(--black);
+  color: var(--white);
+  border: 0;
+  border-radius: 999px;
+  font-family: var(--font-text);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.flip-btn:hover { background: var(--red); }
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  padding: 20px;
+}
+.card-body h3 { font-size: 30px; font-weight: 800; }
+.price {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+}
+.price-club {
+  display: inline-block;
+  padding: 4px 14px 4px 18px;
+  background: var(--yellow);
+  color: var(--black);
+  font-family: var(--font-title);
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.1;
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%);
+}
+.price-old {
+  color: var(--grey-text);
+  font-size: 18px;
+}
+.price-old s { text-decoration-thickness: 2px; text-decoration-color: var(--red); }
+.specs {
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+.card-body .btn-order { margin-top: auto; }
+
+.note {
+  margin: 28px 0 0;
+  padding: 16px 18px;
+  background: var(--grey-bg);
+  border-radius: var(--radius);
+  color: var(--grey-text);
+  font-size: 16px;
+}
+
+/* ---------- Pied de page ---------- */
+.site-footer {
+  background: var(--black);
+  color: var(--white);
+  padding: 32px 0 40px;
+  text-align: center;
+}
+.site-footer p { margin: 4px 0; }
+.footer-title {
+  font-family: var(--font-title);
+  font-size: 28px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.footer-small { font-size: 16px; color: #CCCCCC; }
+
+/* ---------- Message « Boutique bientôt ouverte » ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  z-index: 10;
+  width: calc(100% - 32px);
+  max-width: 420px;
+  padding: 16px 20px;
+  transform: translateX(-50%);
+  background: var(--black);
+  color: var(--white);
+  border-left: 6px solid var(--yellow);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+}
+.toast[hidden] { display: none; }
+
+/* ---------- Écrans plus larges ---------- */
+@media (min-width: 640px) {
+  .steps-list { grid-template-columns: repeat(3, 1fr); }
+  .steps-list li { flex-direction: column; }
+  .hero-inner { padding-top: 64px; padding-bottom: 170px; }
+  .hills { height: 160px; }
+}
+
+@media (min-width: 900px) {
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
+  .club-title { font-size: 30px; }
+  .hero-text { font-size: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}
