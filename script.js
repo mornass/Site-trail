@@ -11,9 +11,9 @@ const HELLOASSO_URL = "#";
 //  PHOTOS DU CLUB (dossier etc-images/club/)
 //  Un nom de fichier par ligne, entre guillemets, suivi d'une virgule.
 //  Exemple :  "sortie-foret.jpg",
-//  La première sert de fond au bandeau d'accueil ; toutes
+//  La première remplace le sweat en haut de la page ; toutes
 //  apparaissent dans « Le club en images ».
-//  Liste vide = sweat dans le bandeau, galerie cachée.
+//  Liste vide = sweat en haut de page, galerie cachée.
 // ============================================================
 const CLUB_PHOTOS = [
 ];
@@ -31,12 +31,10 @@ const CLUB_PHOTOS = [
   let toastTimer;
 
   function showToast(message) {
-    toast.hidden = true;
-    void toast.offsetWidth; // relance l'animation
     toast.textContent = message;
     toast.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toast.hidden = true; }, 3500);
+    toastTimer = setTimeout(function () { toast.hidden = true; }, 3000);
   }
 
   document.querySelectorAll("[data-order]").forEach(function (btn) {
@@ -50,14 +48,6 @@ const CLUB_PHOTOS = [
     }
   });
 
-  // --- En-tête : fond flou après le début du défilement ---
-  const header = document.querySelector(".site-header");
-  function onScrollHeader() {
-    header.classList.toggle("is-scrolled", window.scrollY > 24);
-  }
-  onScrollHeader();
-  window.addEventListener("scroll", onScrollHeader, { passive: true });
-
   // --- Logo : affiché seulement s'il existe ---
   const logo = document.querySelector(".logo");
   const logoProbe = new Image();
@@ -68,37 +58,43 @@ const CLUB_PHOTOS = [
   };
   logoProbe.src = CLUB_DIR + "logo.png";
 
-  // --- Bandeau : photo du club si disponible, sinon le sweat ---
-  const hero = document.querySelector(".hero");
-  const heroImg = document.querySelector(".hero-img");
-  hero.classList.add("is-product");
+  // --- Haut de page : photo du club si disponible ---
   if (CLUB_PHOTOS.length) {
+    const hero = document.querySelector(".hero");
+    const heroImg = document.querySelector(".hero-img");
     const probe = new Image();
     probe.onload = function () {
       heroImg.src = probe.src;
-      hero.classList.remove("is-product");
+      heroImg.alt = "Le club Esprit Trail Chantérac";
+      hero.classList.add("has-photo");
     };
     probe.src = CLUB_DIR + CLUB_PHOTOS[0];
   }
 
-  // --- Sweat : face / dos (survol sur ordinateur, toucher sur mobile) ---
+  // --- Sweat : face / dos ---
   document.querySelectorAll("[data-flip]").forEach(function (media) {
-    const btn = media.querySelector(".flip-btn");
-    const label = btn.querySelector(".flip-label");
-    function toggle() {
-      const back = !media.classList.contains("is-back");
-      media.classList.toggle("is-back", back);
-      btn.setAttribute("aria-pressed", String(back));
-      label.textContent = back ? "Voir la face" : "Voir le dos";
+    const buttons = media.parentElement.querySelectorAll(".view-btn");
+    function show(view) {
+      media.classList.toggle("is-back", view === "back");
+      buttons.forEach(function (b) {
+        const on = b.dataset.view === view;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
     }
-    btn.addEventListener("click", function (e) { e.stopPropagation(); toggle(); });
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function (e) { e.stopPropagation(); show(b.dataset.view); });
+    });
+    // Toucher la photo sur mobile bascule aussi
     media.addEventListener("click", function () {
-      if (!window.matchMedia("(hover: hover)").matches) toggle();
+      if (!window.matchMedia("(hover: hover)").matches) {
+        show(media.classList.contains("is-back") ? "front" : "back");
+      }
     });
   });
 
   // --- Photo produit absente : cadre « Photo à venir » ---
-  document.querySelectorAll(".card-media .media-img").forEach(function (img) {
+  document.querySelectorAll(".product-media .product-img").forEach(function (img) {
     function missing() {
       img.hidden = true;
       if (!img.classList.contains("back") && !img.parentElement.querySelector(".img-missing")) {
@@ -131,41 +127,18 @@ const CLUB_PHOTOS = [
     track.appendChild(figure);
   });
 
-  // Parallaxe légère : chaque photo glisse un peu moins vite que son cadre
-  if (!reduceMotion) {
-    let ticking = false;
-    function parallax() {
-      ticking = false;
-      const center = window.innerWidth / 2;
-      track.querySelectorAll("figure").forEach(function (fig) {
-        const r = fig.getBoundingClientRect();
-        const offset = (r.left + r.width / 2 - center) / window.innerWidth;
-        fig.firstChild.style.setProperty("--px", (offset * -6).toFixed(2) + "%");
-      });
-    }
-    function request() {
-      if (!ticking) { ticking = true; requestAnimationFrame(parallax); }
-    }
-    track.addEventListener("scroll", request, { passive: true });
-    window.addEventListener("resize", request);
-    request();
-  }
-
-  // --- Apparition au scroll (fondu + montée, en cascade) ---
+  // --- Apparition douce au défilement ---
   const revealEls = document.querySelectorAll(".reveal");
-  const stepsTrack = document.querySelector(".steps-track");
   if (reduceMotion || !("IntersectionObserver" in window)) {
     revealEls.forEach(function (el) { el.classList.add("is-in"); });
-    stepsTrack.classList.add("is-drawn");
   } else {
     const io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
-        entry.target.classList.add(entry.target === stepsTrack ? "is-drawn" : "is-in");
+        entry.target.classList.add("is-in");
         io.unobserve(entry.target);
       });
-    }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+    }, { threshold: 0.12 });
     revealEls.forEach(function (el) { io.observe(el); });
-    io.observe(stepsTrack);
   }
 })();
