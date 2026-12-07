@@ -5,7 +5,7 @@
 //  Tant que la valeur est "#", les boutons « Commander »
 //  affichent « Boutique bientôt ouverte ».
 // ============================================================
-const HELLOASSO_URL = "#";
+const HELLOASSO_URL = "https://www.helloasso.com/associations/esprit-trail-chanterac/boutiques/tenues-club-etc";
 
 // ============================================================
 //  ALBUM « LE CLUB EN IMAGES » (photos dans etc-images/club/)
