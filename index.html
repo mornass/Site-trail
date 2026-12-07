@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -168,6 +168,20 @@
       </div>
     </section>
 
+    <!-- Commander : boutique HelloAsso intégrée -->
+    <section id="commander" class="section order" aria-labelledby="order-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <h2 id="order-title">Commander ta tenue</h2>
+          <p class="section-lead">Choisis le modèle, la taille et ton flocage, puis paie par carte. Paiement sécurisé par HelloAsso.</p>
+        </header>
+        <div class="order-box">
+          <iframe id="haWidget" title="Boutique des tenues du club sur HelloAsso" allow="payment 'self' https://paymenthub.helloassopay.com https://helloasso.com" allowtransparency="true" scrolling="auto" src="https://www.helloasso.com/associations/esprit-trail-chanterac/boutiques/tenues-club-etc/widget"></iframe>
+        </div>
+        <p class="order-fallback">Le formulaire ne s'affiche pas ? <a href="https://www.helloasso.com/associations/esprit-trail-chanterac/boutiques/tenues-club-etc" target="_blank" rel="noopener">Ouvrir la boutique sur HelloAsso</a></p>
+      </div>
+    </section>
+
     <section class="statement">
       <div class="wrap">
         <p class="statement-text" data-words>Le club paie la moitié de ta tenue.</p>
@@ -242,6 +256,6 @@
 
   <div class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=8" defer></script>
+  <script src="script.js?v=9" defer></script>
 </body>
 </html>

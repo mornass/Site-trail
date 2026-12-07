@@ -50,8 +50,11 @@ const CLUB_PHOTOS = [
     toastTimer = setTimeout(function () { toast.hidden = true; }, 3000);
   }
 
+  const haWidget = document.getElementById("haWidget");
   document.querySelectorAll("[data-order]").forEach(function (btn) {
-    if (shopOpen) {
+    if (haWidget) {
+      btn.href = "#commander";          // descend vers la boutique intégrée
+    } else if (shopOpen) {
       btn.href = HELLOASSO_URL;
     } else {
       btn.addEventListener("click", function (event) {
@@ -60,6 +63,15 @@ const CLUB_PHOTOS = [
       });
     }
   });
+
+  // --- Boutique HelloAsso intégrée : la hauteur s'ajuste au contenu ---
+  if (haWidget) {
+    window.addEventListener("message", function (e) {
+      if (e.source !== haWidget.contentWindow || !e.data) return;
+      const h = Number(e.data.height);
+      if (h > 0) haWidget.style.height = h + "px";
+    });
+  }
 
   // --- Logo : affiché seulement s'il existe ---
   const logo = document.querySelector(".logo");
