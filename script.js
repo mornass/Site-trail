@@ -105,6 +105,27 @@ const CLUB_PHOTOS = [
     });
   });
 
+  // --- Coupe Femme / Homme : même prix, coupes différentes ---
+  const cutButtons = document.querySelectorAll(".cut-btn");
+  function showCut(cut) {
+    cutButtons.forEach(function (b) {
+      const on = b.dataset.cut === cut;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    document.querySelectorAll(".product .cut").forEach(function (el) {
+      el.textContent = "Coupe " + cut;
+    });
+    // Un article réservé à une coupe (ex. la jupe-short) est masqué pour l'autre
+    document.querySelectorAll(".product[data-only]").forEach(function (card) {
+      card.hidden = card.dataset.only !== cut;
+    });
+  }
+  cutButtons.forEach(function (b) {
+    b.addEventListener("click", function () { showCut(b.dataset.cut); });
+  });
+  if (cutButtons.length) showCut("femme");
+
   // --- Photo produit absente : cadre « Photo à venir » ---
   document.querySelectorAll(".product-media .product-img").forEach(function (img) {
     function missing() {

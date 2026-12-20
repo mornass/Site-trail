@@ -383,8 +383,40 @@ h2 {
   font-weight: 700;
   white-space: nowrap;
 }
+.price-free { color: var(--red); }
+.price-note {
+  margin-top: 4px;
+  color: var(--red);
+  font-size: 14px;
+  font-weight: 500;
+}
+.price-note sup { font-size: .7em; }
+
+/* Sélecteur de coupe Femme / Homme */
+.cut-switch {
+  display: inline-flex;
+  margin-bottom: 32px;
+  border: 1px solid var(--black);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.cut-btn {
+  min-width: 112px;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font-text);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .3s var(--ease), color .3s var(--ease);
+}
+.cut-btn + .cut-btn { border-left: 1px solid var(--black); }
+.cut-btn.is-active { background: var(--black); color: var(--white); }
 .specs {
-  margin: 6px 0 20px;
+  margin: 4px 0 20px;
   color: var(--grey-on-white);
   font-size: 15px;
 }

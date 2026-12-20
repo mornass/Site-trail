@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Esprit Trail Chantérac – Club de trail en Dordogne</title>
-  <meta name="description" content="Esprit Trail Chantérac, club de trail en Dordogne : photos du club et tenues aux couleurs du club, dont le club paie la moitié.">
+  <meta name="description" content="Esprit Trail Chantérac, club de trail en Dordogne : photos du club et tenues aux couleurs du club, dont le t-shirt offert aux adhérents.">
   <meta name="theme-color" content="#0E0E0E">
   <script>document.documentElement.classList.add("js");</script>
 
@@ -13,7 +13,7 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Esprit Trail Chantérac">
   <meta property="og:title" content="Esprit Trail Chantérac – Club de trail en Dordogne">
-  <meta property="og:description" content="Le club en images et les tenues du club : le club paie la moitié de ta tenue.">
+  <meta property="og:description" content="Le club en images et les tenues du club : t-shirt offert aux adhérents.">
   <meta property="og:url" content="https://mornass.github.io/Site-trail/">
   <meta property="og:image" content="https://mornass.github.io/Site-trail/etc-images/partage-whatsapp.jpg">
   <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 
@@ -105,7 +105,7 @@
       </div>
       <div class="wrap hero-bottom">
         <div class="hero-copy">
-          <p class="hero-text">Le club paie <strong>la moitié</strong> de ta tenue. Sweat, doudoune ou doudoune sans manches, avec ton flocage.</p>
+          <p class="hero-text">Le t-shirt du club est <strong>offert</strong> à chaque adhérent, et le club paie la moitié du sweat et des doudounes.</p>
           <div class="hero-actions">
             <a class="btn btn-red" href="#produits">Voir les tenues</a>
           </div>
@@ -117,16 +117,96 @@
       <div class="wrap">
         <header class="section-head reveal">
           <h2 id="products-title">Les tenues</h2>
-          <p class="section-lead">Homme ou femme, du XS au XXL, flocage inclus.</p>
+          <p class="section-lead">Chaque tenue existe en coupe femme et en coupe homme, au même prix.</p>
         </header>
+
+        <div class="cut-switch reveal" role="group" aria-label="Choisir la coupe">
+          <button type="button" class="cut-btn is-active" data-cut="femme" aria-pressed="true">Femme</button>
+          <button type="button" class="cut-btn" data-cut="homme" aria-pressed="false">Homme</button>
+        </div>
 
         <div class="product-grid">
 
           <article class="product reveal">
             <div class="product-media flip" data-flip>
+              <img class="product-img studio" src="etc-images/produits/tshirt-face.jpg" alt="T-shirt du club, vu de face" loading="lazy" decoding="async">
+              <img class="product-img studio back" src="etc-images/produits/tshirt-dos.jpg" alt="T-shirt du club, vu de dos" loading="lazy" decoding="async">
+              <div class="view-switch" role="group" aria-label="Vue : t-shirt du club">
+                <button type="button" class="view-btn is-active" data-view="front" aria-pressed="true">Face</button>
+                <button type="button" class="view-btn" data-view="back" aria-pressed="false">Dos</button>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3>T-shirt du club</h3>
+              <p class="price price-free">Offert</p>
+            </div>
+            <p class="price-note">Offert aux adhérents, 1 par personne</p>
+            <p class="specs"><span class="cut">Homme ou femme</span> · XS à XXL · Flocage inclus</p>
+            <a class="btn btn-red btn-order" href="#" data-order>Commander</a>
+          </article>
+          <article class="product reveal">
+            <div class="product-media">
+              <img class="product-img studio" src="etc-images/produits/veste.jpg" alt="Veste Spektrail du club, vue de face et de dos" loading="lazy" decoding="async">
+            </div>
+            <div class="product-info">
+              <h3>Veste Spektrail</h3>
+              <p class="price">38,48&nbsp;€</p>
+            </div>
+            <p class="price-note">1<sup>re</sup> pièce à −50&nbsp;% (1 par personne), puis 76,95&nbsp;€</p>
+            <p class="specs">Veste à capuche zippée · <span class="cut">Homme ou femme</span> · XS à XXL · Flocage inclus</p>
+            <a class="btn btn-red btn-order" href="#" data-order>Commander</a>
+          </article>
+          <article class="product reveal">
+            <div class="product-media flip" data-flip>
+              <img class="product-img studio" src="etc-images/produits/short-face.jpg" alt="Short Ultra Trail du club, vu de face" loading="lazy" decoding="async">
+              <img class="product-img studio back" src="etc-images/produits/short-dos.jpg" alt="Short Ultra Trail du club, vu de dos" loading="lazy" decoding="async">
+              <div class="view-switch" role="group" aria-label="Vue : short ultra trail">
+                <button type="button" class="view-btn is-active" data-view="front" aria-pressed="true">Face</button>
+                <button type="button" class="view-btn" data-view="back" aria-pressed="false">Dos</button>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3>Short Ultra Trail</h3>
+              <p class="price">32,48&nbsp;€</p>
+            </div>
+            <p class="price-note">1<sup>re</sup> pièce à −50&nbsp;% (1 par personne), puis 64,95&nbsp;€</p>
+            <p class="specs"><span class="cut">Homme ou femme</span> · XS à XXL · Flocage inclus</p>
+            <a class="btn btn-red btn-order" href="#" data-order>Commander</a>
+          </article>
+          <article class="product reveal">
+            <div class="product-media flip" data-flip>
+              <img class="product-img studio" src="etc-images/produits/debardeur-face.jpg" alt="Débardeur du club, vu de face" loading="lazy" decoding="async">
+              <img class="product-img studio back" src="etc-images/produits/debardeur-dos.jpg" alt="Débardeur du club, vu de dos" loading="lazy" decoding="async">
+              <div class="view-switch" role="group" aria-label="Vue : débardeur">
+                <button type="button" class="view-btn is-active" data-view="front" aria-pressed="true">Face</button>
+                <button type="button" class="view-btn" data-view="back" aria-pressed="false">Dos</button>
+              </div>
+            </div>
+            <div class="product-info">
+              <h3>Débardeur</h3>
+              <p class="price">17,98&nbsp;€</p>
+            </div>
+            <p class="price-note">1<sup>re</sup> pièce à −50&nbsp;% (1 par personne), puis 35,95&nbsp;€</p>
+            <p class="specs"><span class="cut">Homme ou femme</span> · XS à XXL · Flocage inclus</p>
+            <a class="btn btn-red btn-order" href="#" data-order>Commander</a>
+          </article>
+          <article class="product reveal" data-only="femme">
+            <div class="product-media">
+              <img class="product-img studio" src="etc-images/produits/jupe.jpg" alt="Jupe-short du club" loading="lazy" decoding="async">
+            </div>
+            <div class="product-info">
+              <h3>Jupe-short</h3>
+              <p class="price">34,98&nbsp;€</p>
+            </div>
+            <p class="price-note">1<sup>re</sup> pièce à −50&nbsp;% (1 par personne), puis 69,95&nbsp;€</p>
+            <p class="specs">Jupe avec short intégré · <span class="cut">Homme ou femme</span> · XS à XXL · Flocage inclus</p>
+            <a class="btn btn-red btn-order" href="#" data-order>Commander</a>
+          </article>
+          <article class="product reveal">
+            <div class="product-media flip" data-flip>
               <img class="product-img studio" src="etc-images/produits/sweat-face.jpg" alt="Sweat à capuche du club, vu de face" loading="lazy" decoding="async">
               <img class="product-img photo back" src="etc-images/produits/sweat-dos.jpg" alt="Sweat à capuche du club, vu de dos" loading="lazy" decoding="async">
-              <div class="view-switch" role="group" aria-label="Vue du sweat">
+              <div class="view-switch" role="group" aria-label="Vue : sweat à capuche">
                 <button type="button" class="view-btn is-active" data-view="front" aria-pressed="true">Face</button>
                 <button type="button" class="view-btn" data-view="back" aria-pressed="false">Dos</button>
               </div>
@@ -135,10 +215,9 @@
               <h3>Sweat à capuche</h3>
               <p class="price">10,55&nbsp;€</p>
             </div>
-            <p class="specs">Homme / Femme · XS à XXL · Flocage inclus</p>
+            <p class="specs"><span class="cut">Homme ou femme</span> · XS à XXL · Flocage inclus</p>
             <a class="btn btn-red btn-order" href="#" data-order>Commander</a>
           </article>
-
           <article class="product reveal">
             <div class="product-media">
               <img class="product-img studio" src="etc-images/produits/doudoune.jpg" alt="Doudoune du club" loading="lazy" decoding="async">
@@ -147,10 +226,9 @@
               <h3>Doudoune</h3>
               <p class="price">31,05&nbsp;€</p>
             </div>
-            <p class="specs">Homme / Femme · XS à XXL · Flocage inclus</p>
+            <p class="specs"><span class="cut">Homme ou femme</span> · XS à XXL · Flocage inclus</p>
             <a class="btn btn-red btn-order" href="#" data-order>Commander</a>
           </article>
-
           <article class="product reveal">
             <div class="product-media">
               <img class="product-img studio" src="etc-images/produits/doudoune-sans-manches.jpg" alt="Doudoune sans manches du club" loading="lazy" decoding="async">
@@ -159,12 +237,12 @@
               <h3>Doudoune sans manches</h3>
               <p class="price">25,80&nbsp;€</p>
             </div>
-            <p class="specs">Homme / Femme · XS à XXL · Flocage inclus</p>
+            <p class="specs"><span class="cut">Homme ou femme</span> · XS à XXL · Flocage inclus</p>
             <a class="btn btn-red btn-order" href="#" data-order>Commander</a>
           </article>
 
         </div>
-        <p class="note reveal">Le modèle, la taille et le flocage (initiales ou prénom) se choisissent sur HelloAsso au moment de la commande.</p>
+        <p class="note reveal">Prix TTC. La coupe, la taille et le flocage (initiales ou prénom) se choisissent sur HelloAsso au moment de la commande.</p>
       </div>
     </section>
 
@@ -173,7 +251,7 @@
       <div class="wrap">
         <header class="section-head reveal">
           <h2 id="order-title">Commander ta tenue</h2>
-          <p class="section-lead">Choisis le modèle, la taille et ton flocage, puis paie par carte. Paiement sécurisé par HelloAsso.</p>
+          <p class="section-lead">Choisis tes articles, la taille et les options, puis paie par carte. Paiement sécurisé par HelloAsso.</p>
         </header>
         <div class="order-box">
           <iframe id="haWidget" title="Boutique des tenues du club sur HelloAsso" allow="payment 'self' https://paymenthub.helloassopay.com https://helloasso.com" allowtransparency="true" scrolling="auto" src="https://www.helloasso.com/associations/esprit-trail-chanterac/boutiques/tenues-club-etc/widget"></iframe>
@@ -184,8 +262,8 @@
 
     <section class="statement">
       <div class="wrap">
-        <p class="statement-text" data-words>Le club paie la moitié de ta tenue.</p>
-        <p class="statement-sub reveal">Tu ne paies que ta part, par carte, sur HelloAsso.</p>
+        <p class="statement-text" data-words>Le t-shirt du club est offert à chaque adhérent.</p>
+        <p class="statement-sub reveal">Ta première veste, ton premier short, débardeur ou jupe-short sont à −50&nbsp;%, et le club paie la moitié du sweat et des doudounes.</p>
       </div>
     </section>
 
@@ -198,12 +276,12 @@
           <li class="reveal">
             <span class="step-num">01</span>
             <h3>Choisis ta tenue</h3>
-            <p>Sweat à capuche, doudoune ou doudoune sans manches.</p>
+            <p>T-shirt, veste, short, débardeur, jupe-short, sweat ou doudoune.</p>
           </li>
           <li class="reveal">
             <span class="step-num">02</span>
             <h3>Commande sur HelloAsso</h3>
-            <p>Modèle, taille et flocage, puis paiement par carte.</p>
+            <p>Modèle, taille et options, puis paiement par carte.</p>
           </li>
           <li class="reveal">
             <span class="step-num">03</span>
@@ -256,6 +334,6 @@
 
   <div class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=10" defer></script>
+  <script src="script.js?v=12" defer></script>
 </body>
 </html>
